@@ -12,15 +12,13 @@ export default function Chat({ username }) {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // ── Efecto de humo verde ──────────────────────────
   const triggerSmoke = () => {
     const id = Date.now();
-    const x = Math.random() * 40 + 30; // posición aleatoria 30%-70%
-    const y = Math.random() * 30 + 10; // posición aleatoria 10%-40%
-    
+    const x = Math.random() * 40 + 30;
+    const y = Math.random() * 30 + 10;
+
     setSmokeEffects((prev) => [...prev, { id, x, y }]);
-    
-    // Eliminar el efecto después de 3 segundos
+
     setTimeout(() => {
       setSmokeEffects((prev) => prev.filter((s) => s.id !== id));
     }, 3000);
@@ -30,7 +28,7 @@ export default function Chat({ username }) {
     if (!input.trim()) return;
     sendMessage(username, input.trim());
     setInput('');
-    triggerSmoke(); // 🔥 Activa el humo verde
+    triggerSmoke();
   };
 
   const handleKey = (e) => {
@@ -42,7 +40,6 @@ export default function Chat({ username }) {
 
   return (
     <div className="chat-container">
-      {/* ── Efectos de humo ──────────────────────────── */}
       {smokeEffects.map((smoke) => (
         <div
           key={smoke.id}
@@ -62,8 +59,8 @@ export default function Chat({ username }) {
 
       <header className="chat-header">
         <div className="header-left">
-          <span className={`status-dot ${connected ? 'online' : 'offline'}`}/>
-          <h1>🌿 el Chat de jose</h1>
+          <span className={`status-dot ${connected ? 'online' : 'offline'}`} />
+          <h1>🌿 ChatVerde</h1>
         </div>
         <div className="header-right">
           <span className="user-count">👥 {userCount}</span>
@@ -76,8 +73,11 @@ export default function Chat({ username }) {
           <div
             key={msg.id}
             className={`message ${
-              msg.type === 'system' ? 'system' :
-              msg.username === username ? 'mine' : 'theirs'
+              msg.type === 'system'
+                ? 'system'
+                : msg.username === username
+                ? 'mine'
+                : 'theirs'
             }`}
           >
             {msg.type !== 'system' && (
@@ -100,7 +100,7 @@ export default function Chat({ username }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKey}
-          placeholder="Escribe algo... 🌿"
+          placeholder={connected ? 'Escribe un mensaje... 🌿' : 'Conectando...'}
           disabled={!connected}
           autoFocus
         />

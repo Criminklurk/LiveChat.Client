@@ -33,7 +33,9 @@ export function useWebSocket() {
       setConnected(false);
     };
 
-    ws.onerror = (e) => console.error('WS Error:', e);
+    ws.onerror = (e) => {
+      console.error('WS Error:', e);
+    };
 
     return () => ws.close();
   }, []);
@@ -41,6 +43,9 @@ export function useWebSocket() {
   const sendMessage = useCallback((username, text) => {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ username, text }));
+      console.log('📤 Mensaje enviado:', username, text);
+    } else {
+      console.warn('⚠️ No se pudo enviar: WebSocket no está abierto');
     }
   }, []);
 
